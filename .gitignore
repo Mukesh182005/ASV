@@ -1,0 +1,16 @@
+venv/
+node_modules/
+__pycache__/
+.env
+*.pyc
+.DS_Store
+datasets/ninapro_db1/
+datasets/custom_silent_speech/
+firmware/.pio/
+.pytest_cache/
+firmware_arduino/.build/
+*.csv
+*.png
+
+# README screenshots are the one place PNGs are tracked
+!docs/assets/screenshots/*.png
