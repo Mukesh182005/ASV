@@ -11,3 +11,6 @@ firmware/.pio/
 firmware_arduino/.build/
 *.csv
 *.png
+
+# README screenshots are the one place PNGs are tracked
+!docs/assets/screenshots/*.png

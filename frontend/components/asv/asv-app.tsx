@@ -52,14 +52,20 @@ export function ASVApp() {
   const showNav = screen !== "splash"
 
   return (
+    // Responsive shell:
+    //  - phones:   centred column (max-w-md), nav docked at the bottom
+    //  - tablets:  wider column (md:max-w-2xl), same layout
+    //  - laptops:  full window (lg), nav becomes a left sidebar
+    // The nav is in normal flow (not position:fixed) so it never covers the
+    // bottom of a screen — previously it hid the action buttons.
     <div
-      className="relative mx-auto h-[100dvh] w-full max-w-md overflow-hidden bg-white border-x-2 border-black shadow-2xl flex flex-col justify-between"
+      className="relative mx-auto flex h-[100dvh] w-full max-w-md flex-col overflow-hidden border-x-2 border-black bg-white shadow-2xl md:max-w-2xl lg:max-w-none lg:flex-row lg:border-x-0 lg:shadow-none"
       style={{
         backgroundImage: "linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px)",
         backgroundSize: "56px 56px"
       }}
     >
-      <div className="flex-1 w-full h-full relative overflow-hidden">
+      <div className="relative min-h-0 min-w-0 flex-1 overflow-hidden">
         <AnimatePresence mode="wait">
           {screen === "splash" && (
             <Slide key="splash">
@@ -70,7 +76,7 @@ export function ASVApp() {
                     setScreen("connect")
                   } else if (s === "detection") {
                     setDetectionMode(t === "usb" ? "live" : "replay")
-                    setTransport(t)
+                    setTransport(t ?? "demo")
                     setScreen("detection")
                   } else if (s === "history") {
                     setScreen("history")

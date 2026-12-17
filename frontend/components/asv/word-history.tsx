@@ -28,7 +28,7 @@ export function WordHistory({ entries, onBack, onClear }: WordHistoryProps) {
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-transparent text-black border-2 border-black">
       {/* Top Header Bar */}
-      <div className="relative z-10 flex h-[52px] items-center justify-between border-b-2 border-black px-4 bg-white/90 backdrop-blur-sm">
+      <div className="relative z-10 flex h-[52px] flex-shrink-0 items-center justify-between border-b-2 border-black px-4 lg:h-[60px] lg:px-10 bg-white/90 backdrop-blur-sm">
         <div className="flex items-center gap-2">
           <button
             onClick={onBack}
@@ -53,12 +53,12 @@ export function WordHistory({ entries, onBack, onClear }: WordHistoryProps) {
       </div>
 
       {/* Main Content Body */}
-      <div className="relative z-10 flex flex-1 flex-col justify-between p-4 overflow-hidden bg-white/40">
+      <div className="relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col justify-between p-4 overflow-hidden bg-white/40 lg:max-w-6xl lg:px-10 lg:py-8">
         <div>
           <span className="font-mono text-[10px] uppercase tracking-widest text-[#525252] font-semibold">
             — SESSION RECORD
           </span>
-          <h1 className="font-hero text-2xl sm:text-3xl font-extrabold tracking-tight mt-0.5 mb-1">
+          <h1 className="font-hero text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight mt-0.5 mb-1 lg:mb-3">
             Classification History.
           </h1>
           <p className="font-mono text-[10px] text-[#525252]">
@@ -79,7 +79,7 @@ export function WordHistory({ entries, onBack, onClear }: WordHistoryProps) {
 
         {/* Entries List — Internal Scroll Container */}
         {entries.length > 0 && (
-          <div className="space-y-2.5 flex-1 overflow-y-auto pr-1 my-3">
+          <div className="space-y-2.5 flex-1 overflow-y-auto pr-1 my-3 lg:my-6 lg:grid lg:grid-cols-2 lg:content-start lg:gap-4 lg:space-y-0 xl:grid-cols-3">
             <AnimatePresence>
               {[...entries].reverse().map((entry, idx) => {
                 const pct = Math.round(entry.confidence * 100)
@@ -117,8 +117,8 @@ export function WordHistory({ entries, onBack, onClear }: WordHistoryProps) {
         )}
 
         {/* Back Button */}
-        <div className="pt-2 border-t-2 border-black">
-          <button onClick={onBack} className="btn-ghost w-full py-2.5 border-2 border-black bg-white hover:bg-black hover:text-white transition-all text-xs">
+        <div className="pt-2 border-t-2 border-black lg:pt-4">
+          <button onClick={onBack} className="btn-ghost w-full lg:w-auto lg:px-10 py-2.5 border-2 border-black bg-white hover:bg-black hover:text-white transition-all text-xs">
             RETURN TO DETECTION INTERFACE
           </button>
         </div>

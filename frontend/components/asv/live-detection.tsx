@@ -198,7 +198,7 @@ export function LiveDetection({
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-transparent text-black border-2 border-black">
       {/* Top Header Bar */}
-      <div className="relative z-10 flex h-[52px] items-center justify-between border-b-2 border-black px-4 bg-white/90 backdrop-blur-sm">
+      <div className="relative z-10 flex h-[52px] flex-shrink-0 items-center justify-between border-b-2 border-black px-4 lg:h-[60px] lg:px-10 bg-white/90 backdrop-blur-sm">
         <div className="flex items-center gap-2">
           <span className="font-hero text-xl font-extrabold italic tracking-tight">ASV</span>
           <span className="font-mono text-[9px] bg-black text-white px-1.5 py-0.5 uppercase tracking-widest font-bold">
@@ -224,7 +224,7 @@ export function LiveDetection({
       </div>
 
       {/* Status Bar */}
-      <div className="relative z-10 flex items-center justify-between border-b-2 border-black bg-[#F5F5F5] px-4 py-1.5">
+      <div className="relative z-10 flex flex-shrink-0 items-center justify-between border-b-2 border-black bg-[#F5F5F5] px-4 py-1.5 lg:px-10 lg:py-2">
         <div className="flex items-center gap-1.5">
           <span className={`h-2 w-2 ${isLiveStreaming ? "bg-black animate-liveblink" : "bg-[#525252]"}`} />
           <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-black">
@@ -236,13 +236,16 @@ export function LiveDetection({
         </span>
       </div>
 
-      {/* Main Detection Body — Non-Scrolling Fit */}
-      <div className="relative z-10 flex flex-1 flex-col justify-between px-4 py-2 bg-white/40">
-        <div className="space-y-2">
+      {/* Main Detection Body.
+          Phones: waveform, result, controls stacked.
+          Laptops: waveform + controls left, classified word right (lg:contents
+          lets the two cards become grid items of the body). */}
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-4 py-2 bg-white/40 lg:mx-auto lg:grid lg:w-full lg:max-w-6xl lg:grid-cols-[3fr_2fr] lg:grid-rows-[auto_1fr] lg:content-start lg:gap-x-8 lg:gap-y-6 lg:px-10 lg:py-8">
+        <div className="space-y-2 lg:contents">
           {/* Waveform Card */}
-          <div className="border-2 border-black bg-white/95 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          <div className="border-2 border-black bg-white/95 p-3 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] lg:col-start-1 lg:row-start-1 lg:p-5 lg:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex items-center justify-between border-b border-black pb-1 mb-2">
-              <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-black">
+              <span className="font-mono text-[9px] lg:text-[11px] font-bold uppercase tracking-widest text-black">
                 EMG SIGNAL ENVELOPE (860 HZ)
               </span>
               <span className="font-mono text-[8px] uppercase text-[#525252]">
@@ -251,7 +254,7 @@ export function LiveDetection({
             </div>
 
             {/* Tactical Monochromatic Waveform Visualizer */}
-            <div className="flex h-20 items-end justify-between gap-[2px] bg-[#F5F5F5] p-1.5 border border-black">
+            <div className="flex h-20 md:h-28 lg:h-64 items-end justify-between gap-[2px] lg:gap-1 bg-[#F5F5F5] p-1.5 lg:p-3 border border-black">
               {bars.map((h, i) => (
                 <div
                   key={i}
@@ -266,7 +269,7 @@ export function LiveDetection({
           </div>
 
           {/* Classified Utterance Card */}
-          <div className="border-2 border-black bg-black/95 text-white p-3.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+          <div className="border-2 border-black bg-black/95 text-white p-3.5 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex lg:flex-col lg:p-6 lg:shadow-[4px_4px_0px_0px_rgba(0,0,0,0.25)]">
             <div className="flex items-center justify-between border-b border-white/20 pb-1 mb-2">
               <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-white/60">
                 CLASSIFIED UTTERANCE
@@ -281,14 +284,14 @@ export function LiveDetection({
             </div>
 
             {/* Word Display */}
-            <div className="text-center py-1">
+            <div className="text-center py-1 lg:flex lg:flex-1 lg:flex-col lg:justify-center">
               <AnimatePresence mode="wait">
                 <motion.h2
                   key={result?.prediction ?? "none"}
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0 }}
-                  className="font-hero text-4xl sm:text-5xl font-extrabold uppercase tracking-tight text-white"
+                  className="font-hero text-4xl sm:text-5xl lg:text-7xl lg:py-6 font-extrabold uppercase tracking-tight text-white break-words"
                 >
                   {busy ? "ANALYZING..." : result?.prediction ?? "—"}
                 </motion.h2>
@@ -339,7 +342,7 @@ export function LiveDetection({
         </div>
 
         {/* Action Controls Section */}
-        <div className="pt-2 border-t-2 border-black">
+        <div className="pt-2 border-t-2 border-black lg:col-start-1 lg:row-start-2 lg:self-start lg:border-t-0 lg:pt-0">
           {offline ? (
             <div className="border-2 border-black bg-white/95 p-2 font-mono text-xs text-black">
               ⚠️ BACKEND OFFLINE — <code className="font-bold">uvicorn backend.main:app --port 8000</code>
@@ -348,7 +351,7 @@ export function LiveDetection({
             <button
               onClick={captureAndClassify}
               disabled={busy || !isLiveStreaming}
-              className="btn-primary w-full py-3 text-xs shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] disabled:opacity-50 hover:translate-x-[1px] hover:translate-y-[1px] transition-all"
+              className="btn-primary w-full py-3 text-xs lg:py-4 lg:text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] disabled:opacity-50 hover:translate-x-[1px] hover:translate-y-[1px] transition-all"
             >
               {busy ? (
                 <span className="flex items-center justify-center gap-1.5">
@@ -364,16 +367,16 @@ export function LiveDetection({
             </button>
           ) : (
             <div className="space-y-1.5">
-              <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-[#525252] block">
+              <span className="font-mono text-[9px] lg:text-[11px] font-bold uppercase tracking-widest text-[#525252] block lg:mb-2">
                 SELECT WORD RECORDING TO REPLAY:
               </span>
-              <div className="grid grid-cols-5 gap-1">
+              <div className="grid grid-cols-5 gap-1 lg:gap-3">
                 {words.map((w) => (
                   <button
                     key={w}
                     disabled={busy}
                     onClick={() => classifyReplay(w)}
-                    className={`btn-ghost border border-black bg-white/95 px-1 py-2 text-[11px] font-bold font-mono uppercase transition-all shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] ${
+                    className={`btn-ghost border border-black bg-white/95 px-1 py-2 lg:py-4 text-[11px] lg:text-sm font-bold font-mono uppercase transition-all shadow-[1.5px_1.5px_0px_0px_rgba(0,0,0,1)] ${
                       result?.prediction?.toLowerCase() === w.toLowerCase()
                         ? "bg-black text-white"
                         : "bg-white text-black hover:bg-[#F5F5F5]"

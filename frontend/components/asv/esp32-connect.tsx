@@ -75,7 +75,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
   return (
     <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-transparent text-black border-2 border-black">
       {/* Top Header Bar */}
-      <div className="relative z-10 flex h-[52px] items-center justify-between border-b-2 border-black px-4 bg-white/90 backdrop-blur-sm">
+      <div className="relative z-10 flex h-[52px] flex-shrink-0 items-center justify-between border-b-2 border-black px-4 lg:h-[60px] lg:px-10 bg-white/90 backdrop-blur-sm">
         <div className="flex items-center gap-2">
           <span className="font-hero text-xl font-extrabold italic tracking-tight">ASV</span>
           <span className="font-mono text-[9px] bg-black text-white px-1.5 py-0.5 uppercase tracking-widest font-bold">
@@ -90,8 +90,10 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
         </div>
       </div>
 
-      {/* Main Body Content — Static Non-Scrolling */}
-      <div className="relative z-10 flex flex-1 flex-col justify-between px-4 py-3 bg-white/40">
+      {/* Main Body Content.
+          Phones: stacked. Laptops: hardware connection left, demo/model right. */}
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col justify-between overflow-y-auto px-4 py-3 bg-white/40 lg:block">
+        <div className="flex flex-1 flex-col justify-between gap-3 lg:mx-auto lg:grid lg:h-full lg:max-w-6xl lg:grid-cols-[3fr_2fr] lg:content-center lg:gap-12 lg:px-6 lg:py-8">
         <div>
           {/* Eyebrow */}
           <div className="mb-1">
@@ -100,7 +102,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
             </span>
           </div>
 
-          <h2 className="font-hero text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+          <h2 className="font-hero text-2xl sm:text-3xl lg:text-5xl font-extrabold tracking-tight mb-3 lg:mb-6">
             Device Connection.
           </h2>
 
@@ -108,7 +110,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
           <div className="mb-3 grid grid-cols-2 gap-0 border-2 border-black bg-black p-0.5">
             <button
               onClick={() => setTab("ble")}
-              className={`flex items-center justify-center gap-1.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider transition-all ${
+              className={`flex items-center justify-center gap-1.5 py-2 lg:py-3 font-mono text-[11px] lg:text-xs font-bold uppercase tracking-wider transition-all ${
                 tab === "ble"
                   ? "bg-white text-black"
                   : "bg-black text-white hover:bg-white/10"
@@ -119,7 +121,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
             </button>
             <button
               onClick={() => setTab("usb")}
-              className={`flex items-center justify-center gap-1.5 py-2 font-mono text-[11px] font-bold uppercase tracking-wider transition-all ${
+              className={`flex items-center justify-center gap-1.5 py-2 lg:py-3 font-mono text-[11px] lg:text-xs font-bold uppercase tracking-wider transition-all ${
                 tab === "usb"
                   ? "bg-white text-black"
                   : "bg-black text-white hover:bg-white/10"
@@ -141,7 +143,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
                 transition={{ duration: 0.12 }}
                 className="space-y-3"
               >
-                <div className="border-2 border-black bg-white/95 p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+                <div className="border-2 border-black bg-white/95 p-3 lg:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center justify-between border-b-2 border-black pb-2 mb-2">
                     <div>
                       <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-black">
@@ -170,7 +172,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
                       </div>
                     </div>
                   ) : (
-                    <p className="font-body text-xs text-[#525252] mb-3">
+                    <p className="font-body text-xs lg:text-sm text-[#525252] mb-3 lg:mb-5">
                       Connect via Web Bluetooth to pair with wireless ASV neckband device.
                     </p>
                   )}
@@ -215,7 +217,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
                 transition={{ duration: 0.12 }}
                 className="space-y-3"
               >
-                <div className="border-2 border-black bg-white/95 p-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+                <div className="border-2 border-black bg-white/95 p-3 lg:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
                   <div className="flex items-center justify-between border-b-2 border-black pb-2 mb-2">
                     <div>
                       <p className="font-mono text-[11px] font-bold uppercase tracking-widest text-black">
@@ -232,7 +234,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
                     </div>
                   </div>
 
-                  <p className="font-body text-xs text-[#525252] mb-3">
+                  <p className="font-body text-xs lg:text-sm text-[#525252] mb-3 lg:mb-5">
                     Delivers continuous 860 Hz single-channel EMG signal for real-time 4.0s classification.
                   </p>
 
@@ -272,7 +274,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
         </div>
 
         {/* Demo Mode / Standalone Section */}
-        <div className="pt-3 border-t-2 border-black">
+        <div className="pt-3 border-t-2 border-black lg:flex lg:flex-col lg:justify-center lg:border-t-0 lg:border-l-2 lg:pt-0 lg:pl-12">
           <div className="mb-2 flex items-center justify-between">
             <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-black">
               DEMO / OFFLINE MODE
@@ -299,6 +301,7 @@ export function ESP32Connect({ onConnected }: ESP32ConnectProps) {
               </span>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
